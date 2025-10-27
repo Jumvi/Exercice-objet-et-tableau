@@ -78,4 +78,4 @@ jobs:
           SHOW_STUDENT_BULLETIN_RESULTS: "${{steps.show-student-bulletin.outputs.result}}"
           AUTH_SYSTEM_RESULTS: "${{steps.authentification-system.outputs.result}}"
         with:
-          runners: create-user,array-average,user-management,show-student-bulletin,authentification-system
+          runners: "create-user,array-average,user-management,show-student-bulletin,authentification-system"

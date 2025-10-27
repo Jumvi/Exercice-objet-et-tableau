@@ -6,6 +6,15 @@
   // - estAdmin (boolean)
   // La fonction doit retourner un tableau contenant les noms des utilisateurs qui sont admin.
   
+  function whoIsAdmin(users) {
+  	if (!Array.isArray(users) || users.length === 0) return [];
+  	return users.filter((u) => u && u.estAdmin).map((u) => u.nom);
+  }
+  
+  module.exports = {
+  	whoIsAdmin,
+  };
+  
   
   
   

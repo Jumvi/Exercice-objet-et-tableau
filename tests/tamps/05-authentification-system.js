@@ -19,6 +19,32 @@
   //    - Si l'utilisateur est bloqué (`estBloque` à true), retourne un message d'erreur spécifique.
   //    - Sinon, met à jour `estConnecte` à true pour cet utilisateur et retourne l'objet utilisateur connecté.
   
+  const baseDeDonnees = [];
+  
+  function signUp(nom, email, password, confirmPassword) {
+  	if (baseDeDonnees.some((u) => u.email === email)) {
+  		return "Erreur: cet email existe déjà";
+  	}
+  	if (password !== confirmPassword) {
+  		return "Erreur: les mots de passe ne correspondent pas";
+  	}
+  	const id = baseDeDonnees.length + 1;
+  	const user = { id, nom, email, password, estConnecte: false, estBloque: false };
+  	baseDeDonnees.push(user);
+  	return user;
+  }
+  
+  function login(email, password) {
+  	const user = baseDeDonnees.find((u) => u.email === email);
+  	if (!user) return "Erreur: utilisateur non trouvé";
+  	if (user.password !== password) return "Erreur: mot de passe incorrect";
+  	if (user.estBloque) return "Erreur: utilisateur bloqué";
+  	user.estConnecte = true;
+  	return user;
+  }
+  
+  module.exports = { baseDeDonnees, signUp, login };
+  
   
 
  module.exports = {

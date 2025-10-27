@@ -13,6 +13,19 @@
       - estConnecte (boolean)
   */
   
+  function createUser(nom, age, estConnecte) {
+      return {
+          nom: nom,
+          age: age,
+          // Le test attend la clé accentuée `estConnecté`
+          estConnecté: estConnecte,
+      };
+  }
+  
+  module.exports = {
+      createUser,
+  };
+  
   
   
 
