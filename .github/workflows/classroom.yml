@@ -20,7 +20,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Run create-user tests
-        id: create-user
+        id: create_user
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: create-user
@@ -30,7 +30,7 @@ jobs:
           max-score: 1
 
       - name: Run array-average tests
-        id: array-average
+        id: array_average
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: array-average
@@ -40,7 +40,7 @@ jobs:
           max-score: 1
 
       - name: Run user-management tests
-        id: user-management
+        id: user_management
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: user-management
@@ -50,7 +50,7 @@ jobs:
           max-score: 1
 
       - name: Run show-student-bulletin tests
-        id: show-student-bulletin
+        id: show_student_bulletin
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: show-student-bulletin
@@ -60,7 +60,7 @@ jobs:
           max-score: 1
 
       - name: Run authentification-system tests
-        id: authentification-system
+        id: auth_system
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: authentification-system
@@ -72,10 +72,10 @@ jobs:
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
-          CREATE_USER_RESULTS: "${{steps.create-user.outputs.result}}"
-          ARRAY_AVERAGE_RESULTS: "${{steps.array-average.outputs.result}}"
-          USER_MANAGEMENT_RESULTS: "${{steps.user-management.outputs.result}}"
-          SHOW_STUDENT_BULLETIN_RESULTS: "${{steps.show-student-bulletin.outputs.result}}"
-          AUTH_SYSTEM_RESULTS: "${{steps.authentification-system.outputs.result}}"
+          CREATE_USER_RESULTS: "${{steps.create_user.outputs.result}}"
+          ARRAY_AVERAGE_RESULTS: "${{steps.array_average.outputs.result}}"
+          USER_MANAGEMENT_RESULTS: "${{steps.user_management.outputs.result}}"
+          SHOW_STUDENT_BULLETIN_RESULTS: "${{steps.show_student_bulletin.outputs.result}}"
+          AUTH_SYSTEM_RESULTS: "${{steps.auth_system.outputs.result}}"
         with:
-          runners: "create-user,array-average,user-management,show-student-bulletin,authentification-system"
+          runners: "create_user,array_average,user_management,show_student_bulletin,auth_system"
