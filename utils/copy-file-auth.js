@@ -17,12 +17,16 @@ function copyFile(file) {
   // Trouver la fonction et injecter dedans (export simple — comportement template original)
   let mainContent = `\n${indentedScript}\n  \n\n module.exports = {\n    baseDeDonnees, signUp, login\n  };`;
 
-  // Sauvegarder le fichier modifié (peut aussi écraser `main.js`)
-  fs.writeFileSync(
-    path.join(__dirname, `../tests/tamps/${file}.js`),
-    mainContent,
-    { flag: "w+" } // Autoriser l'écriture dans le fichier
-  );
+  // S'assurer que le dossier de tamps existe (créé à la volée pour les tests)
+  const tampDir = path.join(__dirname, "../tests/tamps");
+  if (!fs.existsSync(tampDir)) fs.mkdirSync(tampDir, { recursive: true });
+
+  // Exporter prudemment chaque symbole pour éviter les ReferenceError
+  const exportBlock = `\nmodule.exports = {\n  baseDeDonnees: typeof baseDeDonnees !== 'undefined' ? baseDeDonnees : undefined,\n  signUp: typeof signUp !== 'undefined' ? signUp : undefined,\n  login: typeof login !== 'undefined' ? login : undefined,\n};`;
+
+  fs.writeFileSync(path.join(tampDir, `${file}.js`), mainContent + exportBlock, {
+    flag: "w+",
+  });
 }
 
 module.exports = {
