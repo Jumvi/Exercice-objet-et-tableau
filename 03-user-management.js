@@ -4,3 +4,5 @@
 // - age (number)
 // - estAdmin (boolean)
 // La fonction doit retourner un tableau contenant les noms des utilisateurs qui sont admin.
+
+

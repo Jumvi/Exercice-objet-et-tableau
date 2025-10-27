@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 function copyFile(file, name) {
-  // Lire le contenu des deux fichiers
+  // Lire le contenu du fichier de l'apprenant (comportement par défaut)
   const scriptContent = fs.readFileSync(
     path.join(__dirname, `../${file}.js`),
     "utf-8"
@@ -14,10 +14,8 @@ function copyFile(file, name) {
     .map((line) => "  " + line) // Indenter pour que ça s’aligne dans la fonction
     .join("\n");
 
-  // Trouver la fonction et injecter dedans
-  let mainContent = `\n${indentedScript}\n  \n\n module.exports = {
-    ${name},
-  };`;
+  // Trouver la fonction et injecter dedans (export simple — comportement template original)
+  let mainContent = `\n${indentedScript}\n  \n\n module.exports = {\n    ${name},\n  };`;
 
   // Sauvegarder le fichier modifié (peut aussi écraser `main.js`)
   fs.writeFileSync(

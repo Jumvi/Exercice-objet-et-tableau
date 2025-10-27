@@ -11,3 +11,4 @@ La fonction doit retourner un objet contenant ces trois propriétés :
     - age (number)
     - estConnecte (boolean)
 */
+
